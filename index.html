@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spruces Cleaning × Distill — Proposal</title>
+  <meta name="description" content="Twice-weekly cleaning proposal for Distill by Spruces Cleaning. Modern, mobile-friendly page with pricing, checklist, and quick acceptance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f15;      /* deep night */
+      --card:#0f1621;    /* card base */
+      --muted:#7f8ea3;   /* muted text */
+      --text:#eaf2ff;    /* main text */
+      --brand:#69e1c8;   /* mint */
+      --brand-2:#4da3ff; /* sky */
+      --accent:#ffe072;  /* pop */
+      --ok:#34d399;      /* green */
+      --danger:#ef4444;  
+      --ring:rgba(105,225,200,.45);
+      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial; color:var(--text); background:radial-gradient(1200px 600px at 20% -10%, rgba(77,163,255,.25), transparent 60%), radial-gradient(1000px 600px at 120% 20%, rgba(105,225,200,.18), transparent 60%), var(--bg);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:var(--brand)}
+    .wrap{max-width:980px; margin-inline:auto; padding:clamp(16px,2.5vw,28px)}
+    .hero{
+      position:relative; overflow:hidden; border-radius:24px; padding:28px 22px; background:
+        radial-gradient(120% 140% at 90% -20%, rgba(77,163,255,.35) 0%, rgba(105,225,200,.12) 40%, rgba(0,0,0,.0) 70%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.06);
+    }
+    .hero h1{font-size:clamp(26px,4.8vw,44px); margin:0 0 6px; letter-spacing:-.02em;}
+    .hero p{margin:8px 0 0; color:var(--muted); font-size:clamp(14px,2.7vw,16px)}
+    .tag{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; background:rgba(105,225,200,.10); border:1px solid rgba(105,225,200,.35); color:#cffff5; font-weight:600; font-size:12px; letter-spacing:.02em}
+    .grid{display:grid; gap:16px}
+    @media(min-width:900px){.grid-cols-2{grid-template-columns:1fr 1fr}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); border-radius:20px; box-shadow:var(--shadow); padding:18px}
+    .card h3{margin:0 0 6px; font-size:clamp(18px,2.8vw,22px)}
+    .muted{color:var(--muted)}
+    .price{display:flex; align-items:baseline; gap:8px; margin:8px 0 12px}
+    .price .amt{font-size:clamp(26px,5.2vw,40px); font-weight:800; letter-spacing:-.02em}
+    .price .per{color:var(--muted); font-weight:600}
+    .btn{appearance:none; border:0; padding:14px 16px; border-radius:14px; font-weight:700; letter-spacing:.02em; color:#0a1020; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 8px 24px rgba(77,163,255,.35); cursor:pointer; transition:transform .08s ease, box-shadow .2s ease}
+    .btn:active{transform:translateY(1px)}
+    .btn.alt{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12)}
+    .stack{display:flex; gap:10px; flex-wrap:wrap}
+    .pill{display:inline-flex; align-items:center; gap:8px; font-size:13px; padding:10px 12px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); border-radius:999px}
+    .kicker{font-weight:800; text-transform:uppercase; font-size:12px; letter-spacing:.18em; color:#bcd7ff;}
+    .list{display:grid; gap:10px; margin:10px 0 0; padding:0}
+    .list li{list-style:none; display:flex; gap:10px; align-items:flex-start; padding:12px 12px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06)}
+    .list svg{flex:0 0 18px; margin-top:2px}
+    .divider{height:1px; background:linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); margin:18px 0}
+    details{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:12px 14px}
+    details + details{margin-top:10px}
+    summary{cursor:pointer; list-style:none; font-weight:700}
+    summary::-webkit-details-marker{display:none}
+    .refs a{display:inline-flex; align-items:center; gap:8px; padding:10px 12px; margin:6px 8px 0 0; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); text-decoration:none}
+    footer{opacity:.8; font-size:13px; margin:20px 0 0}
+    .accept{
+      position:sticky; bottom:14px; display:flex; justify-content:center; padding:10px; pointer-events:none;
+    }
+    .accept .btn{pointer-events:auto; width:min(720px,100%); display:flex; justify-content:center}
+    .note{font-size:13px; color:var(--muted)}
+    .badge{display:inline-flex; align-items:center; gap:6px; padding:8px 10px; border-radius:9px; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.35); font-size:12px; color:#b9f7dd; font-weight:700}
+    .table{width:100%; border-collapse:separate; border-spacing:0 10px}
+    .table th{font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:#b7c7e0; text-align:left}
+    .row{display:grid; grid-template-columns:1.2fr .8fr; gap:10px; align-items:center; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); padding:12px 14px; border-radius:14px}
+    .row .desc{color:var(--muted); font-size:14px}
+    @media(min-width:720px){ .row{grid-template-columns:1.1fr .6fr .6fr .6fr} .hide-md{display:block} }
+    .hide-md{display:none}
+    .ghost{opacity:.65}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="tag" aria-label="context"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l9 4.5v9L12 21 3 16.5v-9L12 3z" stroke="currentColor" stroke-width="1.5"/></svg> Proposal — Twice-Weekly Clean</div>
+      <h1>Spruces Cleaning × Distill</h1>
+      <p>Hi David — great speaking today. Here’s a concise, mobile-first summary of our <strong>twice-weekly</strong> service to keep your cocktail bar 
+        pristine and weekend-ready.</p>
+      <div class="stack" style="margin-top:12px">
+        <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Fully insured</span>
+        <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 2-hr visits</span>
+        <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16M4 6h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Post-clean report (Premium)</span>
+      </div>
+    </section>
+
+    <section style="margin-top:18px" class="grid grid-cols-2">
+      <div class="card">
+        <div class="kicker">Option 1</div>
+        <h3>Standard Service</h3>
+        <p class="muted">A professional and efficient clean covering all essential tasks to a high standard.</p>
+        <div class="price"><div class="amt">$118</div><div class="per">+ GST / visit</div></div>
+        <ul class="list" aria-label="Standard inclusions">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 hours per visit</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sat & Sun mornings</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> All equipment & eco supplies included</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">Option 2</div>
+        <h3>Premium Service</h3>
+        <p class="muted">Everything in Standard plus a <strong>post-clean photo report</strong> for your records.</p>
+        <div class="price"><div class="amt">$130</div><div class="per">+ GST / visit</div></div>
+        <ul class="list" aria-label="Premium extras">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 hours per visit</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sat & Sun mornings</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Photo report included</li>
+        </ul>
+      </div>
+    </section>
+
+    <section style="margin-top:8px" class="card">
+      <div class="stack" style="justify-content:space-between; align-items:center">
+        <div>
+          <div class="kicker">2-Week Paid Trial</div>
+          <h3 style="margin:6px 0 4px">Start with zero commitment</h3>
+          <p class="muted" style="margin:0">Trial our service for two weeks — no lock-in contracts. Perfect to experience the Spruces difference.</p>
+        </div>
+        <span class="badge" aria-label="Hassle free">No lock-in • Cancel anytime</span>
+      </div>
+    </section>
+
+    <section style="margin-top:14px" class="card">
+      <div class="kicker">Detailed Cleaning Checklist (per visit)</div>
+      <h3 style="margin-top:6px">What we take care of</h3>
+      <details open>
+        <summary>Main Bar & Seating Area</summary>
+        <ul class="list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Wipe down & sanitize tables, chairs, bar stools</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Thoroughly sanitize the full bar top</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Spot clean walls & baseboards</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clean & polish mirrors</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clean entrance glass & interior partitions</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sweep/vacuum & mop all hard floors (neutral cleaner)</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Dust accessible surfaces (sills, ledges, decor)</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Restrooms</summary>
+        <ul class="list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clean & sanitize toilets (inside & out)</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clean & sanitize sinks, countertops, faucets</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Polish chrome fixtures & mirrors</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Restock TP, towels, soap (client-supplied)</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Empty sanitary & general waste; replace liners</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sweep & mop floors with disinfectant</li>
+        </ul>
+      </details>
+      <details>
+        <summary>General Duties</summary>
+        <ul class="list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Empty public & staff bins; replace liners</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> High-dust to remove accessible cobwebs</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Leave a fresh, neutral, clean scent</li>
+        </ul>
+      </details>
+      <p class="note">All <strong>professional-grade equipment</strong> & <strong>eco-friendly supplies</strong> are included.</p>
+    </section>
+
+    <section class="grid grid-cols-2" style="margin-top:14px">
+      <div class="card">
+        <div class="kicker">Why Choose Spruces</div>
+        <h3 style="margin-top:6px">Local • Trusted • Hassle-free</h3>
+        <ul class="list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 12l2.7 2.7L16.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Serving four nearby venues: Fettle, Dolly, Olivetti, La Lune</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l9 4.5v9L12 21 3 16.5v-9L12 3z" stroke="currentColor" stroke-width="2"/></svg> Fully insured, vetted commercial cleaners</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16M8 8h8M8 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Secure key/access — zero disruption</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">References</div>
+        <h3 style="margin-top:6px">Call them if you like</h3>
+        <div class="refs">
+          <a target="_blank" rel="noopener" href="https://www.fettleadl.com.au/">Fettle</a>
+          <a target="_blank" rel="noopener" href="https://www.dollyadl.com.au/">Dolly</a>
+          <a target="_blank" rel="noopener" href="https://www.oliveti.com.au/">Olivetti</a>
+          <a target="_blank" rel="noopener" href="https://www.barlune.com.au/">La Lune</a>
+        </div>
+        <p class="note" style="margin-top:8px">Their websites have phone numbers listed.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <div class="kicker">Service Snapshot</div>
+      <div class="row" role="table" aria-label="Service options">
+        <div><strong>Description</strong><div class="desc">Standard vs Premium</div></div>
+        <div class="hide-md"><strong>Duration</strong><div class="desc">2 hrs/visit</div></div>
+        <div class="hide-md"><strong>Frequency</strong><div class="desc">Sat & Sun AM</div></div>
+        <div class="hide-md"><strong>Price</strong><div class="desc">$118 / $130 + GST</div></div>
+      </div>
+      <p class="note" style="margin-top:10px">We can begin as early as this weekend.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <div class="kicker">Next Steps</div>
+      <h3 style="margin:6px 0 4px">Ready to start the 2‑week trial?</h3>
+      <p class="muted" style="margin:0 0 6px">Choose your service option and accept below. You’ll be taken to our quick site induction to confirm details.</p>
+      <div class="stack" role="group" aria-label="Choose service" style="margin-top:8px">
+        <label class="pill" style="cursor:pointer"><input type="radio" name="tier" value="Standard" checked style="accent-color:#69e1c8"> Standard — $118 + GST/visit</label>
+        <label class="pill" style="cursor:pointer"><input type="radio" name="tier" value="Premium" style="accent-color:#69e1c8"> Premium — $130 + GST/visit</label>
+      </div>
+      <div class="divider"></div>
+      <form id="accept-form" action="https://siteinduction.web.app/" method="get">
+        <input type="hidden" name="client" value="Distill">
+        <input type="hidden" name="service" id="service-input" value="Standard">
+        <button class="btn" type="submit" aria-label="Accept and start">Accept & Start</button>
+      </form>
+      <p class="note" style="margin-top:10px">By tapping “Accept & Start”, you agree to begin a 2‑week paid trial with twice‑weekly 2‑hour visits. No lock‑in, cancel anytime.</p>
+    </section>
+
+    <footer class="wrap" style="padding-inline:0">
+      <div class="divider"></div>
+      <p>Best regards,<br><strong>Leo Plaza</strong> — Customer Support, Spruces Cleaning</p>
+      <p class="note">Questions? Reply to this message or call your Spruces contact.</p>
+    </footer>
+  </div>
+
+  <div class="accept">
+    <button class="btn" form="accept-form" type="submit">Accept & Start — 2‑Week Trial</button>
+  </div>
+
+  <script>
+    // Sync selected tier into the hidden field so it passes to site induction
+    const radios = document.querySelectorAll('input[name="tier"]');
+    const input = document.getElementById('service-input');
+    radios.forEach(r => r.addEventListener('change', () => input.value = r.value));
+  </script>
+</body>
+</html>
